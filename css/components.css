@@ -108,7 +108,7 @@
    Level Stepper Progress Bar (Lv.1 → Lv.2 → Lv.3)
    ========================================================================== */
 .level-banner {
-  padding: 10px 14px;
+  padding: 4px 12px 5px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
@@ -117,19 +117,20 @@
 .level-stepper {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  gap: 5px;
 }
 
 .level-step-btn {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 7px 9px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 6px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border);
   background: var(--bg-surface-soft);
   text-align: left;
+  min-width: 0;
   transition: border-color var(--dur-fast), background var(--dur-fast);
 }
 
@@ -143,27 +144,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11.5px;
+  gap: 3px;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--text-primary);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.level-step-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .level-step-btn.is-current .level-step-top {
   color: var(--accent-soft-text);
 }
 
-.level-step-desc {
-  font-size: 10.5px;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  width: 100%;
-}
-
 .level-progress-track {
-  margin-top: 8px;
-  height: 5px;
+  margin-top: 4px;
+  height: 3px;
   background: var(--bg-surface-muted);
   border-radius: var(--radius-pill);
   overflow: hidden;
@@ -177,12 +178,20 @@
 }
 
 .level-progress-meta {
-  margin-top: 5px;
+  margin-top: 2px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  gap: 6px;
+  font-size: 0.64rem;
   color: var(--text-muted);
+  line-height: 1.25;
+}
+
+.level-progress-meta span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ==========================================================================
@@ -190,9 +199,9 @@
    ========================================================================== */
 .scenario-bar {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
-  padding: 10px 14px;
+  padding: 4px 12px;
   background: var(--bg-app);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
@@ -207,14 +216,15 @@
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  gap: 4px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
   border: 1px solid var(--border);
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 0.74rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: all var(--dur-fast);
 }
 
@@ -225,8 +235,8 @@
 }
 
 .scenario-chip .chip-done {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--success);
 }
@@ -235,34 +245,42 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 7px 14px;
+  flex-wrap: wrap;
+  row-gap: 3px;
+  column-gap: 6px;
+  padding: 3px 12px;
   background: var(--bg-surface-soft);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: 0.72rem;
 }
 
 .speed-group {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .speed-label {
-  font-size: 11px;
+  font-size: 0.68rem;
   color: var(--text-muted);
-  margin-right: 2px;
+  margin-right: 1px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .speed-btn {
-  padding: 4px 8px;
+  padding: 2px 6px;
   border-radius: var(--radius-pill);
-  font-size: 11.5px;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--text-secondary);
   background: var(--bg-surface);
   border: 1px solid var(--border);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all var(--dur-fast);
 }
 
@@ -275,32 +293,36 @@
 .engine-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11px;
+  gap: 4px;
+  font-size: 0.68rem;
   color: var(--text-muted);
   white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
 .engine-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--success);
+  flex-shrink: 0;
 }
 
-.chat-stream {
+.chat-stream,
+.chat-container {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 14px 14px 16px;
+  padding: 10px 12px 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   -webkit-overflow-scrolling: touch;
 }
 
 .chat-intro-card {
-  padding: 10px 12px;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
   background: var(--bg-surface-soft);
   border: 1px dashed var(--border-strong);
@@ -308,8 +330,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text-secondary);
+}
+
+.chat-intro-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.intro-reset-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  word-break: keep-all;
+  min-width: max-content;
 }
 
 .msg-row {
@@ -532,72 +566,110 @@
   flex-wrap: wrap;
 }
 
-/* Hint Drawer above composer */
+/* Hint Drawer above composer (Collapsible & Wrap-safe) */
 .hint-strip {
-  padding: 8px 14px;
+  padding: 5px 12px;
   background: var(--bg-surface-soft);
   border-top: 1px solid var(--border);
-  font-size: 12.5px;
+  font-size: 0.75rem;
   flex-shrink: 0;
 }
 
-.hint-strip-head {
+.hint-strip-toggle {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding: 1px 0;
+  text-align: left;
 }
 
 .hint-label {
-  font-size: 11.5px;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--accent-soft-text);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hint-toggle-pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.hint-body {
+  margin-top: 3px;
+}
+
+.hint-strip.is-collapsed .hint-body {
+  display: none;
 }
 
 .hint-content {
-  margin-top: 4px;
   color: var(--text-secondary);
-  line-height: 1.45;
+  line-height: 1.35;
+}
+
+.hint-sub-note {
+  margin-top: 2px;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.3;
 }
 
 .hint-keywords {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 5px;
+  gap: 5px;
+  margin-top: 4px;
 }
 
 .hint-keyword {
-  padding: 3px 9px;
+  padding: 2px 8px;
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .hint-template-btn {
-  margin-top: 5px;
-  display: inline-block;
+  margin-top: 4px;
+  display: block;
+  width: 100%;
   text-align: left;
-  padding: 5px 10px;
+  padding: 5px 9px;
   border-radius: var(--radius-xs);
   background: var(--bg-surface);
   border: 1px solid var(--border);
   color: var(--text-primary);
-  font-size: 12.5px;
+  font-size: 0.78rem;
+  line-height: 1.38;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
-/* Roleplay Composer (Thumb-Friendly) */
+/* Roleplay Composer (Thumb-Friendly & Compact) */
 .composer {
   flex-shrink: 0;
-  padding: 10px 12px;
+  padding: 6px 10px;
   background: var(--bg-surface);
   border-top: 1px solid var(--border);
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
+  align-items: center;
+  gap: 7px;
 }
 
 .composer-input-wrap {
@@ -608,7 +680,7 @@
   background: var(--bg-surface-soft);
   border: 1px solid var(--border);
   border-radius: 22px;
-  padding: 4px 6px 4px 14px;
+  padding: 2px 5px 2px 12px;
   transition: border-color var(--dur-fast);
 }
 
@@ -621,17 +693,17 @@
   min-width: 0;
   border: none;
   background: transparent;
-  padding: 8px 4px 8px 0;
-  font-size: 14.5px;
+  padding: 6px 4px 6px 0;
+  font-size: 0.875rem;
   outline: none;
   resize: none;
-  max-height: 92px;
+  max-height: 88px;
   line-height: 1.35;
 }
 
 .composer-send {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--text-on-accent);
@@ -647,8 +719,8 @@
 }
 
 .mic-btn {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--text-on-accent);
@@ -656,7 +728,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(212, 99, 59, 0.32);
+  box-shadow: 0 3px 12px rgba(212, 99, 59, 0.3);
   transition: transform var(--dur-fast), background var(--dur-fast);
 }
 

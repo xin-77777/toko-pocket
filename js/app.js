@@ -81,7 +81,19 @@ async function registerServiceWorker() {
   }
 }
 
+function applyOptionalFontScale() {
+  try {
+    const scale = Number(new URLSearchParams(window.location.search).get('fontScale'));
+    if (Number.isFinite(scale) && scale >= 100 && scale <= 140) {
+      document.documentElement.style.fontSize = `${scale}%`;
+    }
+  } catch {
+    // Ignore URL parsing errors
+  }
+}
+
 function bootstrap() {
+  applyOptionalFontScale();
   const initialState = store.getState();
   applyTheme(initialState.settings.theme);
   updateHeaderAndBadges(initialState);

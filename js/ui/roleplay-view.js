@@ -26,6 +26,7 @@ export class RoleplayView {
     this.speakingId = null;
     this.openFeedbackIds = new Set();
     this.revealedZhIds = new Set();
+    this.isHintCollapsed = false;
 
     this.ensureActiveSession();
     this.bindEvents();
@@ -334,6 +335,17 @@ export class RoleplayView {
         return;
       }
 
+      if (e.target.closest('#roleplay-hint-toggle')) {
+        this.isHintCollapsed = !this.isHintCollapsed;
+        const strip = this.root.querySelector('#roleplay-hint-strip');
+        const toggleBtn = this.root.querySelector('#roleplay-hint-toggle');
+        const pill = toggleBtn?.querySelector('.hint-toggle-pill');
+        if (strip) strip.classList.toggle('is-collapsed', this.isHintCollapsed);
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(!this.isHintCollapsed));
+        if (pill) pill.textContent = this.isHintCollapsed ? '展開 ▸' : '收起 ▾';
+        return;
+      }
+
       const templateBtn = e.target.closest('[data-fill-template]');
       if (templateBtn) {
         const inputEl = this.root.querySelector('#roleplay-input');
@@ -398,8 +410,8 @@ export class RoleplayView {
 
     const metaText =
       curLevel < 3
-        ? `再完成 ${Math.max(0, goal - completedAtLevel)} 場對話解鎖 Lv.${curLevel + 1}`
-        : '已進入最高挑戰階段！隨時可自由切換等級';
+        ? `再完成 ${Math.max(0, goal - completedAtLevel)} 場解鎖 Lv.${curLevel + 1}`
+        : '最高挑戰階段・可自由切換';
 
     return `
       <div class="level-banner">
@@ -413,12 +425,12 @@ export class RoleplayView {
                 <button type="button"
                   class="level-step-btn${isCurrent ? ' is-current' : ''}"
                   data-select-level="${lv}"
-                  aria-pressed="${isCurrent}">
+                  aria-pressed="${isCurrent}"
+                  title="${info.fullTitle}">
                   <span class="level-step-top">
-                    <span>${info.shortLabel} ${info.title}</span>
+                    <span class="level-step-label">${info.shortLabel} ${info.title}</span>
                     <span>${isCurrent ? '●' : isUnlocked ? '✓' : '○'}</span>
                   </span>
-                  <span class="level-step-desc">${info.toeic}</span>
                 </button>
               `;
             })
@@ -428,7 +440,7 @@ export class RoleplayView {
           <div class="level-progress-fill" style="width: ${progressPct}%"></div>
         </div>
         <div class="level-progress-meta">
-          <span>${LEVELS[curLevel].shortDesc}</span>
+          <span>${LEVELS[curLevel].toeic} · ${LEVELS[curLevel].shortDesc}</span>
           <span>${metaText}</span>
         </div>
       </div>
@@ -484,40 +496,52 @@ export class RoleplayView {
     const turn = scenario.turns[Math.min(session.step, scenario.turns.length - 1)];
     if (!turn) return '';
 
+    const collapsedClass = this.isHintCollapsed ? ' is-collapsed' : '';
+    const toggleLabel = this.isHintCollapsed ? '展開 ▸' : '收起 ▾';
+
     if (level === 1) {
       return `
-        <div class="hint-strip">
-          <div class="hint-strip-head">
+        <div id="roleplay-hint-strip" class="hint-strip${collapsedClass}">
+          <button type="button" id="roleplay-hint-toggle" class="hint-strip-toggle" aria-expanded="${!this.isHintCollapsed}">
             <span class="hint-label">💡 Lv.1 中文提示與參考句型</span>
-            <span class="section-sub">點擊句型可直接帶入</span>
-          </div>
-          <div class="hint-content">${escapeHtml(turn.hintZh)}</div>
-          <button type="button" class="hint-template-btn" data-fill-template="${escapeHtml(turn.template)}">
-            「${escapeHtml(turn.template)}」
+            <span class="hint-toggle-pill">${toggleLabel}</span>
           </button>
+          <div class="hint-body">
+            <div class="hint-content">${escapeHtml(turn.hintZh)}</div>
+            <div class="hint-sub-note">點擊下方句型可直接填入</div>
+            <button type="button" class="hint-template-btn" data-fill-template="${escapeHtml(turn.template)}">
+              「${escapeHtml(turn.template)}」
+            </button>
+          </div>
         </div>
       `;
     }
 
     if (level === 2) {
       return `
-        <div class="hint-strip">
-          <div class="hint-strip-head">
+        <div id="roleplay-hint-strip" class="hint-strip${collapsedClass}">
+          <button type="button" id="roleplay-hint-toggle" class="hint-strip-toggle" aria-expanded="${!this.isHintCollapsed}">
             <span class="hint-label">🔑 Lv.2 關鍵字提示</span>
-            <span class="section-sub">試著自己組句</span>
-          </div>
-          <div class="hint-keywords">
-            ${(turn.keywords || []).map((kw) => `<span class="hint-keyword">${escapeHtml(kw)}</span>`).join('')}
+            <span class="hint-toggle-pill">${toggleLabel}</span>
+          </button>
+          <div class="hint-body">
+            <div class="hint-sub-note" style="margin-top: 0;">試著用以下關鍵字自己組句</div>
+            <div class="hint-keywords">
+              ${(turn.keywords || []).map((kw) => `<span class="hint-keyword">${escapeHtml(kw)}</span>`).join('')}
+            </div>
           </div>
         </div>
       `;
     }
 
     return `
-      <div class="hint-strip">
-        <div class="hint-strip-head">
+      <div id="roleplay-hint-strip" class="hint-strip${collapsedClass}">
+        <button type="button" id="roleplay-hint-toggle" class="hint-strip-toggle" aria-expanded="${!this.isHintCollapsed}">
           <span class="hint-label">🔥 Lv.3 挑戰模式</span>
-          <span class="section-sub">無提示自由對答，大膽說出你的想法！</span>
+          <span class="hint-toggle-pill">${toggleLabel}</span>
+        </button>
+        <div class="hint-body">
+          <div class="hint-content">無提示自由對答，大膽說出你的想法！</div>
         </div>
       </div>
     `;
@@ -573,13 +597,13 @@ export class RoleplayView {
         </span>
       </div>
 
-      <div class="chat-stream" id="roleplay-chat-stream">
+      <div class="chat-stream chat-container" id="roleplay-chat-stream">
         <div class="chat-intro-card">
-          <div>
+          <div class="chat-intro-info">
             <strong>${escapeHtml(scenario.emoji)} ${escapeHtml(scenario.roleTitle)}</strong>
             <div>${escapeHtml(scenario.summary)}</div>
           </div>
-          <button type="button" id="roleplay-reset-btn" class="btn btn-secondary btn-sm">重來</button>
+          <button type="button" id="roleplay-reset-btn" class="btn btn-secondary btn-sm intro-reset-btn">重來</button>
         </div>
 
         ${session.messages
@@ -657,7 +681,7 @@ export class RoleplayView {
           <input type="text"
             id="roleplay-input"
             class="composer-input"
-            placeholder="${session.completed ? '本情境已完成，可切換下一個情境' : '輸入英文回覆，或按右側麥克風開口說…'}"
+            placeholder="${session.completed ? '已完成，可切換其他情境' : '輸入英文或按麥克風...'}"
             autocomplete="off"
             value="${escapeHtml(prevInputVal)}"
             ${this.isSending || session.completed ? 'disabled' : ''} />

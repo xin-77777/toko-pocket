@@ -17,10 +17,13 @@ body {
   background: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+body {
+  font-size: 0.9375rem;
 }
 
 button,
@@ -81,7 +84,7 @@ textarea:focus-visible {
 .app-header {
   flex-shrink: 0;
   min-height: var(--header-height);
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+  padding: calc(4px + env(safe-area-inset-top, 0px)) 12px 4px;
   background: var(--bg-glass);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -89,21 +92,22 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   z-index: 20;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
+  flex: 1;
 }
 
 .brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
   flex-shrink: 0;
   box-shadow: var(--shadow-xs);
 }
@@ -112,11 +116,12 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  flex: 1;
 }
 
 .brand-title {
   margin: 0;
-  font-size: 16px;
+  font-size: 0.94rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -126,28 +131,33 @@ textarea:focus-visible {
 }
 
 .brand-sub {
-  font-size: 11px;
+  font-size: 0.69rem;
   color: var(--text-muted);
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .level-pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 11px;
+  gap: 4px;
+  padding: 4px 9px;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent-soft-text);
-  font-size: 12px;
+  font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast);
 }
 
@@ -156,8 +166,8 @@ textarea:focus-visible {
 }
 
 .icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -165,6 +175,7 @@ textarea:focus-visible {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   color: var(--text-secondary);
+  flex-shrink: 0;
   transition: background var(--dur-fast), color var(--dur-fast), transform var(--dur-fast);
 }
 
@@ -225,7 +236,7 @@ textarea:focus-visible {
 .bottom-nav {
   flex-shrink: 0;
   min-height: var(--nav-height);
-  padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  padding: 4px 6px calc(5px + env(safe-area-inset-bottom, 0px));
   background: var(--bg-surface);
   border-top: 1px solid var(--border);
   display: grid;
@@ -239,19 +250,20 @@ textarea:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  padding: 6px 4px;
+  gap: 2px;
+  padding: 4px 4px;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
   position: relative;
   transition: color var(--dur-fast), background var(--dur-fast);
 }
 
 .nav-item svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   stroke-width: 1.9;
   transition: transform var(--dur-fast) var(--ease-out);
 }
