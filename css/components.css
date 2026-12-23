@@ -258,8 +258,8 @@
 .speed-group {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  flex-wrap: nowrap;
+  gap: 4px 6px;
+  flex-wrap: wrap;
   min-width: 0;
 }
 
@@ -385,11 +385,13 @@
 }
 
 .msg-bubble {
-  padding: 12px 14px;
+  padding: 11px 13px;
   border-radius: 18px;
-  font-size: 14.5px;
+  font-size: 0.92rem;
   line-height: 1.5;
+  white-space: normal;
   word-break: break-word;
+  overflow-wrap: anywhere;
   box-shadow: var(--shadow-xs);
 }
 
@@ -410,7 +412,7 @@
   margin-top: 6px;
   padding-top: 6px;
   border-top: 1px solid var(--border);
-  font-size: 12.5px;
+  font-size: 0.8rem;
   color: var(--text-secondary);
 }
 
@@ -418,7 +420,7 @@
   margin-top: 8px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -430,9 +432,11 @@
   border-radius: var(--radius-pill);
   background: var(--bg-surface-soft);
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 0.72rem;
   font-weight: 600;
   border: 1px solid var(--border);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all var(--dur-fast);
 }
 
@@ -694,7 +698,7 @@
   border: none;
   background: transparent;
   padding: 6px 4px 6px 0;
-  font-size: 0.875rem;
+  font-size: max(16px, 1rem);
   outline: none;
   resize: none;
   max-height: 88px;
@@ -780,6 +784,44 @@
   flex-wrap: wrap;
 }
 
+/* Collapsible Auxiliary Drawer (Speed / Filter / Advanced Settings) */
+.aux-drawer {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.aux-drawer-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  padding: 2px 0;
+}
+
+.aux-drawer-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aux-drawer-body {
+  margin-top: 10px;
+}
+
+.aux-drawer.is-collapsed .aux-drawer-body {
+  display: none;
+}
+
 /* ==========================================================================
    Tab 2: Shadowing
    ========================================================================== */
@@ -788,20 +830,27 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+}
+
+.shadow-header-card > div,
+.section-head > div,
+.toggle-row > div {
+  flex: 1;
+  min-width: 0;
 }
 
 .shadow-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .shadow-card {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 16px;
+  padding: 14px;
   box-shadow: var(--shadow-xs);
 }
 
@@ -809,7 +858,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-bottom: 8px;
 }
 
@@ -818,10 +868,12 @@
   align-items: center;
   padding: 3px 9px;
   border-radius: var(--radius-pill);
-  font-size: 11px;
+  font-size: 0.69rem;
   font-weight: 700;
   background: var(--bg-surface-soft);
   color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tag-chip.is-accent {
@@ -836,24 +888,33 @@
 
 .shadow-en {
   margin: 0 0 4px;
-  font-size: 17px;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.4;
   color: var(--text-primary);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .shadow-zh {
   margin: 0 0 10px;
-  font-size: 13px;
+  font-size: 0.82rem;
   color: var(--text-secondary);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .rhythm-box {
   padding: 9px 12px;
   border-radius: var(--radius-xs);
   background: var(--bg-surface-soft);
-  font-size: 12.5px;
+  font-size: 0.78rem;
   margin-bottom: 12px;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .rhythm-pattern {
@@ -867,26 +928,33 @@
 }
 
 .shadow-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.shadow-controls > .btn {
+  flex: 1 1 130px;
 }
 
 .shadow-manual-row {
   margin-top: 10px;
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
 }
 
 .text-input {
+  flex: 1;
+  min-width: 0;
   width: 100%;
-  min-height: 40px;
+  min-height: 42px;
   padding: 8px 12px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border);
   background: var(--bg-surface-soft);
   color: var(--text-primary);
-  font-size: 13.5px;
+  font-size: max(16px, 1rem);
 }
 
 .text-input:focus {
@@ -906,8 +974,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin-bottom: 6px;
-  font-size: 12.5px;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
@@ -921,7 +990,7 @@
 .diff-word {
   padding: 2px 7px;
   border-radius: 6px;
-  font-size: 13px;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 
@@ -941,20 +1010,22 @@
    ========================================================================== */
 .filter-pills {
   display: flex;
-  gap: 6px;
-  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .filter-pill {
-  flex: 1;
-  padding: 8px 10px;
+  flex: 1 1 auto;
+  padding: 7px 10px;
   border-radius: var(--radius-pill);
-  background: var(--bg-surface);
+  background: var(--bg-surface-soft);
   border: 1px solid var(--border);
-  font-size: 12.5px;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-secondary);
   text-align: center;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .filter-pill.is-active {
@@ -971,7 +1042,7 @@
 .flashcard-card {
   position: relative;
   width: 100%;
-  min-height: 250px;
+  min-height: 240px;
   transform-style: preserve-3d;
   transition: transform 420ms var(--ease-out);
   cursor: pointer;
@@ -989,7 +1060,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 18px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
@@ -1005,55 +1076,70 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .flashcard-center {
   text-align: center;
-  padding: 16px 4px;
+  padding: 12px 4px;
 }
 
 .flashcard-front-text {
   margin: 0 0 10px;
-  font-size: 20px;
+  font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.38;
   color: var(--text-primary);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .flashcard-back-zh {
-  margin: 0 0 10px;
-  font-size: 18px;
+  margin: 0 0 8px;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-primary);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .flashcard-note {
   margin: 0;
-  font-size: 13px;
+  font-size: 0.8rem;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.45;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .flashcard-hint {
   text-align: center;
-  font-size: 11.5px;
+  font-size: 0.72rem;
   color: var(--text-muted);
 }
 
 .flashcard-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.flashcard-actions > .btn {
+  flex: 1 1 130px;
 }
 
 .flashcard-pager {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
-  font-size: 12.5px;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
@@ -1087,20 +1173,23 @@
 }
 
 .deck-row-en {
-  font-size: 13.5px;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.38;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .deck-row-zh {
-  font-size: 12px;
+  margin-top: 2px;
+  font-size: 0.76rem;
   color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.35;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -1109,7 +1198,13 @@
 .settings-stack {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+}
+
+.settings-advanced-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .stats-grid {
@@ -1120,14 +1215,15 @@
 }
 
 .stat-tile {
-  padding: 12px 8px;
+  padding: 10px 6px;
   border-radius: var(--radius-sm);
   background: var(--bg-surface-soft);
   text-align: center;
+  min-width: 0;
 }
 
 .stat-num {
-  font-size: 21px;
+  font-size: 1.25rem;
   font-weight: 800;
   color: var(--accent);
   line-height: 1.15;
@@ -1135,13 +1231,15 @@
 
 .stat-label {
   margin-top: 3px;
-  font-size: 11px;
+  font-size: 0.69rem;
   color: var(--text-secondary);
+  white-space: normal;
+  word-break: break-word;
 }
 
 .segmented {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   background: var(--bg-surface-soft);
   padding: 4px;
@@ -1149,12 +1247,15 @@
 }
 
 .seg-btn {
-  padding: 9px 6px;
+  flex: 1 1 auto;
+  padding: 8px 8px;
   border-radius: 9px;
-  font-size: 12.5px;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-secondary);
   text-align: center;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all var(--dur-fast);
 }
 
@@ -1166,7 +1267,7 @@
 
 .field-label {
   display: block;
-  font-size: 12.5px;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 6px;
@@ -1174,21 +1275,29 @@
 
 .field-help {
   margin: 6px 0 0;
-  font-size: 12px;
+  font-size: 0.76rem;
   color: var(--text-muted);
   line-height: 1.45;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .key-input-row {
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
 }
 
 .settings-btn-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
+}
+
+.settings-btn-row > .btn {
+  flex: 1 1 120px;
 }
 
 .toggle-row {

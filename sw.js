@@ -3,7 +3,7 @@
  * Caches ONLY static UI assets; never touches localStorage user data.
  */
 
-const CACHE_VERSION = 'v1.0.1';
+const CACHE_VERSION = 'v1.0.2';
 const CACHE_NAME = `toko-pocket-static-${CACHE_VERSION}`;
 
 const STATIC_ASSETS = [

@@ -61,6 +61,7 @@ export class ShadowingView {
     this.results = {};
     this.speakingId = null;
     this.listeningId = null;
+    this.isSpeedCollapsed = false;
 
     this.bindEvents();
     this.render();
@@ -87,6 +88,12 @@ export class ShadowingView {
 
   bindEvents() {
     this.root.addEventListener('click', (e) => {
+      if (e.target.closest('#shadow-speed-toggle')) {
+        this.isSpeedCollapsed = !this.isSpeedCollapsed;
+        this.render();
+        return;
+      }
+
       if (e.target.closest('#shadow-refresh-btn')) {
         this.refreshBatch();
         showToast('已為你抽出 3 句新的跟讀短句');
@@ -97,7 +104,7 @@ export class ShadowingView {
       if (speedBtn) {
         const rate = Number(speedBtn.dataset.shadowRate);
         store.setSpeechRate(rate);
-        showToast(`示範語速已設為 ${rate}x`);
+        showToast(`示範語速已設為 ${rate === 1 ? '1.0' : rate}x`);
         return;
       }
 
@@ -193,6 +200,7 @@ export class ShadowingView {
     }
 
     const levelInfo = LEVELS[level];
+    const rateText = `${Number(rate) === 1 ? '1.0' : rate}x`;
 
     this.root.innerHTML = `
       <div class="panel-scroll">
@@ -204,9 +212,12 @@ export class ShadowingView {
           <button type="button" id="shadow-refresh-btn" class="btn btn-secondary btn-sm">換一批</button>
         </div>
 
-        <div class="card" style="margin-bottom: 14px; padding: 10px 14px;">
-          <div class="section-head" style="margin-bottom: 0;">
-            <span class="section-sub" style="font-weight: 700;">示範語速</span>
+        <div class="aux-drawer${this.isSpeedCollapsed ? ' is-collapsed' : ''}">
+          <button type="button" id="shadow-speed-toggle" class="aux-drawer-toggle" aria-expanded="${!this.isSpeedCollapsed}">
+            <span class="aux-drawer-title">🎛️ 示範語速（目前 ${rateText}）</span>
+            <span class="hint-toggle-pill">${this.isSpeedCollapsed ? '展開 ▸' : '收起 ▾'}</span>
+          </button>
+          <div class="aux-drawer-body">
             <div class="speed-group">
               ${SPEECH_RATES.map(
                 (r) => `
@@ -261,7 +272,7 @@ export class ShadowingView {
                     <input type="text"
                       class="text-input"
                       data-shadow-input="${item.id}"
-                      placeholder="或輸入你唸的英文立即比對"
+                      placeholder="輸入跟讀英文比對..."
                       value="${res ? escapeHtml(res.spokenText) : ''}" />
                     <button type="button" class="btn btn-secondary btn-sm" data-shadow-check="${item.id}">比對</button>
                   </div>

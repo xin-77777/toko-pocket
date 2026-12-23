@@ -2,7 +2,7 @@
  * Toko Pocket — Global Configuration & Pedagogy Constants
  */
 
-export const APP_VERSION = 'v1.0.1';
+export const APP_VERSION = 'v1.0.2';
 export const SCHEMA_VERSION = 1;
 export const STORAGE_KEY = 'toko_pocket_state_v1';
 

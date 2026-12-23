@@ -21,6 +21,7 @@ export class ReviewView {
     this.filter = 'all'; // 'all' | 'learning' | 'mastered'
     this.currentIndex = 0;
     this.isFlipped = false;
+    this.isFilterCollapsed = false;
 
     this.bindEvents();
     this.render();
@@ -35,6 +36,12 @@ export class ReviewView {
 
   bindEvents() {
     this.root.addEventListener('click', (e) => {
+      if (e.target.closest('#review-filter-toggle')) {
+        this.isFilterCollapsed = !this.isFilterCollapsed;
+        this.render();
+        return;
+      }
+
       const filterBtn = e.target.closest('[data-card-filter]');
       if (filterBtn) {
         this.filter = filterBtn.dataset.cardFilter;
@@ -120,19 +127,32 @@ export class ReviewView {
     }
 
     const activeCard = cards[this.currentIndex] || null;
+    const filterLabelMap = {
+      all: `全部 (${allCards.length})`,
+      learning: `待練習 (${learningCount})`,
+      mastered: `已記住 (${masteredCount})`,
+    };
 
     this.root.innerHTML = `
       <div class="panel-scroll">
-        <div class="filter-pills" role="tablist" aria-label="單字卡篩選">
-          <button type="button" class="filter-pill${this.filter === 'all' ? ' is-active' : ''}" data-card-filter="all">
-            全部 (${allCards.length})
+        <div class="aux-drawer${this.isFilterCollapsed ? ' is-collapsed' : ''}">
+          <button type="button" id="review-filter-toggle" class="aux-drawer-toggle" aria-expanded="${!this.isFilterCollapsed}">
+            <span class="aux-drawer-title">🔍 篩選：${filterLabelMap[this.filter]}</span>
+            <span class="hint-toggle-pill">${this.isFilterCollapsed ? '展開 ▸' : '收起 ▾'}</span>
           </button>
-          <button type="button" class="filter-pill${this.filter === 'learning' ? ' is-active' : ''}" data-card-filter="learning">
-            待練習 (${learningCount})
-          </button>
-          <button type="button" class="filter-pill${this.filter === 'mastered' ? ' is-active' : ''}" data-card-filter="mastered">
-            已記住 (${masteredCount})
-          </button>
+          <div class="aux-drawer-body">
+            <div class="filter-pills" role="tablist" aria-label="單字卡篩選">
+              <button type="button" class="filter-pill${this.filter === 'all' ? ' is-active' : ''}" data-card-filter="all">
+                全部 (${allCards.length})
+              </button>
+              <button type="button" class="filter-pill${this.filter === 'learning' ? ' is-active' : ''}" data-card-filter="learning">
+                待練習 (${learningCount})
+              </button>
+              <button type="button" class="filter-pill${this.filter === 'mastered' ? ' is-active' : ''}" data-card-filter="mastered">
+                已記住 (${masteredCount})
+              </button>
+            </div>
+          </div>
         </div>
 
         ${
