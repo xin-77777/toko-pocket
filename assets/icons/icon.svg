@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Toko Pocket Icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E37A50"/>
+      <stop offset="100%" stop-color="#C85934"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F6EFE6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <!-- Warm speech bubble -->
+  <path d="M126 154 C126 122 152 96 184 96 L328 96 C360 96 386 122 386 154 L386 286 C386 318 360 344 328 344 L234 344 L168 404 C158 413 142 406 142 392 L142 344 C132 332 126 316 126 298 Z" fill="url(#bubble)"/>
+  <!-- Sound wave bars representing speaking practice -->
+  <rect x="188" y="196" width="22" height="56" rx="11" fill="#D96B43"/>
+  <rect x="226" y="162" width="22" height="124" rx="11" fill="#D96B43"/>
+  <rect x="264" y="182" width="22" height="84" rx="11" fill="#3D8B6E"/>
+  <rect x="302" y="204" width="22" height="40" rx="11" fill="#3D8B6E"/>
+</svg>

@@ -1,0 +1,31 @@
+{
+  "name": "Toko 隨身口說 (Toko Pocket)",
+  "short_name": "Toko Pocket",
+  "description": "循序進階型 AI 英文口說 PWA：從 TOEIC 600 起步，離線也能隨身練習情境對話、跟讀與單字卡。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#D4633B",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
